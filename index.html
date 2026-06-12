@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>養鶏2048 (ベースアプリ)</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --bg-color: #faf8ef;
+            --grid-bg: #bbada0;
+            --cell-bg: rgba(238, 228, 218, 0.35);
+        }
+        
+        /* 画面全体のスクロールを無くし、上下左右中央に配置するベース設定 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            touch-action: none;
+            display: flex;
+            justify-content: center; /* 左右の中央 */
+            align-items: center;     /* 上下の中央 */
+        }
+        /* ゲームのパーツを1つにまとめる外枠（400px から 500px に拡大） */
+        .app-container {
+            width: 100%;
+            max-width: 500px; /* ★ここを 400px から 500px に変更 */
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        h1 { margin: 0; font-size: 40px; color: #776e65; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        
+        .score-container {
+            display: flex;
+            gap: 10px;
+        }
+        .score-box {
+            background: #bbada0;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 3px;
+            text-align: center;
+            font-size: 14px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .score-val { font-size: 20px; font-weight: bold; display: block; }
+        
+        .controls {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+        .btn {
+            background: #8f7a66;
+            color: #f9f6f2;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        #game-container {
+            width: 100%;
+            position: relative;
+        }
+        #grid {
+            background: var(--grid-bg);
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            padding: 12px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .cell {
+            background: var(--cell-bg);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            font-weight: bold;
+            user-select: none;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        #overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(238, 228, 218, 0.73);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+        }
+        #overlay h2 { font-size: 48px; margin-bottom: 20px; color: #776e65; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+</head>
+<body>
+
+    <!-- 全体を囲むコンテナを追加しました -->
+    <div class="app-container">
+        <div class="header">
+             <h1><!--2048--></h1> 
+            <div class="score-container">
+                <div class="score-box">SCORE<span id="score" class="score-val">0</span></div>
+                <div class="score-box">BEST<span id="best" class="score-val">0</span></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="restart-btn">リセット</button>
+        </div>
+
+        <div id="game-container">
+            <div id="grid"></div>
+            <div id="overlay">
+                <h2>Game Over</h2>
+                <button class="btn" id="retry-btn">もう一度挑戦</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 動きを管理するJavaScriptの読み込み -->
+    <script src="game.js"></script>
+</body>
+</html>
